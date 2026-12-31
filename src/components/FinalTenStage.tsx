@@ -1,3 +1,5 @@
+'use client';
+
 import { GENERATED_IMAGES } from '../data/filipinoNewYearData';
 import { TARGET_NEW_YEAR, type FinalTenState } from '../utils/countdownStage';
 import { ResilientImage } from './ResilientImage';

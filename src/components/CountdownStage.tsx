@@ -1,3 +1,5 @@
+'use client';
+
 import { GENERATED_IMAGES } from '../data/filipinoNewYearData';
 import {
   TARGET_NEW_YEAR,
@@ -11,17 +13,35 @@ import { ResilientImage } from './ResilientImage';
 interface CountdownStageProps {
   countdown: LiveCountdown;
   nowMs: number;
+  isHydrated?: boolean;
 }
 
-export function CountdownStage({ countdown, nowMs }: CountdownStageProps) {
-  const filipinoWord = countdown.isFinalTenSeconds
-    ? getFilipinoCountdownWord(countdown.totalSecondsRemaining)
-    : '';
+export function CountdownStage({
+  countdown,
+  nowMs,
+  isHydrated = true,
+}: CountdownStageProps) {
+  const filipinoWord =
+    isHydrated && countdown.isFinalTenSeconds
+      ? getFilipinoCountdownWord(countdown.totalSecondsRemaining)
+      : '';
 
   const timeUnits = [
-    { id: 'hours', label: 'Hours', value: formatCountdownDigit(countdown.hours) },
-    { id: 'minutes', label: 'Minutes', value: formatCountdownDigit(countdown.minutes) },
-    { id: 'seconds', label: 'Seconds', value: formatCountdownDigit(countdown.seconds) },
+    {
+      id: 'hours',
+      label: 'Hours',
+      value: isHydrated ? formatCountdownDigit(countdown.hours) : '--',
+    },
+    {
+      id: 'minutes',
+      label: 'Minutes',
+      value: isHydrated ? formatCountdownDigit(countdown.minutes) : '--',
+    },
+    {
+      id: 'seconds',
+      label: 'Seconds',
+      value: isHydrated ? formatCountdownDigit(countdown.seconds) : '--',
+    },
   ];
 
   return (
@@ -102,7 +122,7 @@ export function CountdownStage({ countdown, nowMs }: CountdownStageProps) {
             <span>
               Philippine Time:{' '}
               <span className="font-mono-num text-[#F7F1E4]">
-                {formatPhilippineClockTime(nowMs)}
+                {isHydrated ? formatPhilippineClockTime(nowMs) : '--:--:-- PHT'}
               </span>
             </span>
             <span aria-hidden="true" className="text-[#E7B14B]/60">

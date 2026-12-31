@@ -59,10 +59,10 @@ export interface WishItem {
 }
 
 export const GENERATED_IMAGES = {
-  heroManila: '/src/assets/images/hero_manila_new_year_1798704636266.jpg',
-  mediaNoche: '/src/assets/images/media_noche_feast_1798704636373.jpg',
-  roundFruits: '/src/assets/images/twelve_round_fruits_1798704637656.jpg',
-  capizParol: '/src/assets/images/capiz_parol_lantern_1798704636352.jpg',
+  heroManila: '/images/hero_manila_new_year_1798704636266.jpg',
+  mediaNoche: '/images/media_noche_feast_1798704636373.jpg',
+  roundFruits: '/images/twelve_round_fruits_1798704637656.jpg',
+  capizParol: '/images/capiz_parol_lantern_1798704636352.jpg',
 } as const;
 
 export const DIALECTS: DialectKey[] = ['Tagalog', 'Taglish', 'English', 'Bisaya', 'Ilocano'];

@@ -1,3 +1,5 @@
+'use client';
+
 import { type MouseEvent } from 'react';
 import { GENERATED_IMAGES } from '../data/filipinoNewYearData';
 import { ENRIQUEZ_FAMILY_GREETING } from '../utils/countdownStage';
