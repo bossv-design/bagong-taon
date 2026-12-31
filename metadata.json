@@ -1,0 +1,6 @@
+{
+  "name": "Salubong — Filipino New Year Greetings",
+  "description": "Celebrate Manigong Bagong Taon with a live Manila countdown, customizable Filipino New Year greeting cards, Media Noche traditions, and a community wish wall.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
